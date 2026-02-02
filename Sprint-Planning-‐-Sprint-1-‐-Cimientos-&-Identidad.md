@@ -1,6 +1,4 @@
-**Estado:** Aprobado para Ejecución
 **Fecha:** 03/02/2026
-**Proyecto:** EDINUN Conecta - Escuela Politécnica Nacional
 **Sprint:** 1 de 3 (Release 1)
 
 ---
