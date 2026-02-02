@@ -16,13 +16,13 @@ Habilitar el **"Hub de Acceso Centralizado"**. El docente debe poder iniciar ses
 ## 4. Conjunto de MRF (Minimum Releasable Features)
 | Prioridad | ID | Título | SP |
 | :--- | :--- | :--- | :--- |
-| **Must have** | HU01 | Infraestructura Base (Monorepo/CI/CD/AWS) | 13 |
-| **Must have** | HU02 | Login SSO con Google (Auth Zero Trust) | 13 |
-| **Must have** | HU03 | Dashboard Principal (Layout & Sidebar) | 8 |
-| **Must have** | HU04 | Visualización de Nodos de Servicios (Cards UI) | 5 |
+| **Must have** | HU01 | Infraestructura Base (Backend) | 13 |
+| **Must have** | HU02 | Login funcional | 13 |
+| **Must have** | HU03 | Dashboard Principal | 8 |
+| **Must have** | HU04 | Visualización de Nodos de Servicios | 5 |
 | **Must have** | HU05 | Lógica de Redirección Segura a Nodos | 5 |
-| **Must have** | HU06 | Gestión de Perfil Docente (Visualización Datos) | 3 |
-| **Will have** | HU07 | Guard de seguridad (Protección de Rutas) | 5 |
+| **Must have** | HU06 | Gestión de Perfil Docente | 3 |
+| **Will have** | HU07 | Guard de seguridad  | 5 |
 | **Will have** | HU08 | Logout y limpieza de tokens | 3 |
 | **Might have** | HU09 | Modo Oscuro / Claro (UI Theme) | 5 |
 | **Might have** | HU10 | Avatar de usuario personalizado | 3 |
@@ -37,7 +37,7 @@ Habilitar el **"Hub de Acceso Centralizado"**. El docente debe poder iniciar ses
 * **Entregables:**
     * Repo configurado y Pipeline de despliegue a Vercel/AWS.
     * Base de datos Supabase conectada.
-    * Pantalla de Login funcional con Google.
+    * Pantalla de Login funcional.
 
 ### **Sprint 2: Interfaz del Hub (Feb 17 - Mar 02)**
 * **Objetivo:** Construir el "Cascarón" visual de la plataforma.
