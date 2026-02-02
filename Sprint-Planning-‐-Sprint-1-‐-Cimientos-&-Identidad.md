@@ -1,5 +1,5 @@
 **Fecha:** 03/02/2026
-**Sprint:** 1 de 3 (Release 1)
+**Sprint:** 1 de 3 (Release 1/3)
 
 ---
 
