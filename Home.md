@@ -1,4 +1,4 @@
-## 🏗️ Arquitectura
+## Arquitectura
 
 <img width="850" alt="Arquitectura del sistema" src="https://github.com/user-attachments/assets/ad79c24e-6bee-415c-8605-de4a566f94e2" />
 
@@ -8,7 +8,7 @@
 
 ---
 
-## 🎨 Diseño UX/UI
+## Diseño UX/UI
 
 <img width="850" alt="Persona 1" src="https://github.com/user-attachments/assets/99728fc0-6b88-472a-b29a-fac2c34bc3b6" />
 
