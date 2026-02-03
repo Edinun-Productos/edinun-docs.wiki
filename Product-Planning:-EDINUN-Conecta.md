@@ -1,65 +1,52 @@
-## 1. Visión del Producto
+> **Redactado por:** Estefano Proaño
+> **Fecha:** 02 de Febrero del 2026 
+> **Proyecto:** EDINUN Conecta - Ecosistema Phygital
 
-### 1.1. Áreas de Valor (Value Drivers)
+## Áreas de Valor
 
-| Área | Subcategoría | Justificación Técnica & Negocio |
+| **Área** | **Subcategoría** | **Justificación** |
 | :--- | :--- | :--- |
-| **Diferenciador** | *Phygital Hub (Vitrina)* | Centralizar servicios externos e internos en una interfaz unificada. El usuario puede ver todo el ecosistema (Modo Invitado), pero requiere validación física (Libro) para interactuar con lo digital. |
-| **Habilitador** | *Operational Efficiency* | Estructura de **Curso (Nivel) > Paralelo**. El docente valida un libro por nivel y gestiona múltiples grupos, optimizando la administración académica. |
-| **Entrada** | *Security & Compliance* | Registro diferenciado: Docentes validados por **Código Institucional** y Estudiantes vinculados mediante **Códigos de Invitación + Código de Libro**. |
+| **Diferenciador** | *Phygital Hub* (Vitrina) | A diferencia de plataformas cerradas, centralizamos nodos externos e internos en una "Vitrina" de acceso público que motiva al usuario a validar su material físico para desbloquear la interacción digital. |
+| **Habilitador** | *Operational Efficiency* | Abrir la capacidad para que docentes como **Edwin** gestionen cientos de alumnos en múltiples paralelos de forma automatizada, eliminando el registro manual uno a uno. |
+| **Condiciones de entrada** | *Security & Compliance* | Proporcionar un entorno **Zero Trust** donde la identidad institucional (Docente) y la validación de material original (Libro) sean el requisito mínimo para interactuar. |
 
 ---
 
-### 1.2. Declaración de la Visión (Product Vision Board)
+## Visión del Producto
 
-* **PARA:** Instituciones y Docentes que buscan centralizar recursos dispersos y validar el uso de material original.
-* **QUE:** Necesitan un Hub de acceso que actúe como vitrina de servicios y plataforma de gestión operativa.
-* **EL:** Producto **EDINUN Conecta**.
-* **ES UNA:** Plataforma de gestión educativa "Phygital" con validación de recursos en tiempo real.
-* **QUE BENEFICIO:** Unifica nodos externos (Blink, Sice) con módulos internos (EF, Socioemocional), garantizando que el acceso digital dependa de la autenticidad del material físico.
-* **A DIFERENCIA DE:** Plataformas cerradas o herramientas dispersas que no vinculan la compra física con el aula digital.
-* **NUESTRO PRODUCTO:** Ofrece acceso público a la vitrina de servicios y una gestión granular de paralelos basada en licencias.
+**PARA** instituciones y docentes que luchan con la gestión de recursos dispersos y alumnos sin material original.
+**QUE** necesitan optimizar la administración de sus cursos y centralizar el acceso a múltiples plataformas educativas.
+**EL** producto **EDINUN Conecta**
+**ES UNA** plataforma centralizada de gestión educativa y validación de recursos "Phygital".
+**QUE** faciltia a docentes la administración masiva de paralelos y recursos, mientras permite a los estudiantes acceder a todo su ecosistema digital con una sola identidad.
+**A DIFERENCIA DE** herramientas dispersas y fragmentadas (Excel, WhatsApp y links sueltos) que generan carga administrativa y piratería.
+**NUESTRO PRODUCTO** brinda un ecosistema unificado que valida en tiempo real la autenticidad del material físico para habilitar experiencias digitales sin fricción.
 
 ---
 
-## 2. Product Backlog (Epics Priorizados)
+## Product Backlog Alto Nivel (Épicas)
 
-| ID | Título | Historia de Usuario Macro | Prioridad |
+| Nro. | Título Épicas | Historia de usuario |
+| :--- | :--- | :--- |
+| **EP01** | **Identidad Institucional** | COMO **Edwin** (Docente), QUIERO registrarme con mi código institucional, PARA asegurar que mi cuenta esté vinculada a mi escuela y materiales oficiales. |
+| **EP02** | **Hub de Servicios (Vitrina)** | COMO **Abigail** (Estudiante), QUIERO ver todos mis módulos (Blink, EF, etc.) en un solo sitio, PARA no tener que recordar múltiples usuarios y contraseñas. |
+| **EP03** | **Gestión de Paralelos** | COMO **Edwin**, QUIERO crear múltiples paralelos (A, B, C) bajo un mismo nivel, PARA administrar a mis 200+ alumnos de forma organizada. |
+| **EP04** | **Validación Phygital** | COMO administrador, QUIERO validar códigos de libros vía API de EDIHub, PARA garantizar que solo usuarios con material original accedan a los módulos internos. |
+| **EP05** | **Matriculación Ágil** | COMO **Abigail**, QUIERO unirme a la clase de mi profesor escaneando un código o usando un PIN, PARA no depender de procesos administrativos lentos. |
+| **EP06** | **Onboarding Masivo** | COMO **Edwin**, QUIERO cargar mi lista de estudiantes mediante un archivo (CSV/Excel), PARA no perder 20 minutos de mi clase registrando alumnos uno por uno. |
+| **EP07** | **Analítica de Uso** | COMO institución, QUIERO ver reportes de activación de licencias y uso de nodos, PARA medir el impacto de la plataforma en el aprendizaje. |
+
+---
+
+## Product Roadmap
+
+| | **Release 1: "Vitrina & Acceso"** | **Release 2: "Automatización Operativa"** | **Release 3: "Ecosistema & Escala"** |
 | :--- | :--- | :--- | :--- |
-| **EP01** | **Identidad Institucional** | Registro de Docentes vía Código Institucional y Estudiantes vía Email. | **Alta** |
-| **EP02** | **Hub "Vitrina"** | Acceso público/invitado para visualizar todos los nodos (Externos e Internos). | **Alta** |
-| **EP03** | **Gestión de Paralelos** | Docente crea paralelos (A, B, C) vinculados a un solo Nivel/Libro. | **Alta** |
-| **EP04** | **Validación Phygital** | Integración con API externa de EDIHub para activar módulos internos. | **Crítica** |
-| **EP05** | **Matriculación por Invitación** | Estudiantes se unen a paralelos mediante Código de Libro + Código de Clase. | **Media** |
-| **EP06** | **Seguridad Zero Trust** | Bloqueo de interacción en nodos internos para usuarios no validados. | **Baja** |
+| **Market Map** | Lanzar el Hub centralizado con redirección segura a nodos externos y registro diferenciado por roles. | Activar módulos internos (EF/Socioemocional) mediante validación de códigos de libro y creación de paralelos. | Escalar la plataforma con carga masiva de alumnos, analítica avanzada y notificaciones de expiración. |
+| **Feature/Benefit map (MVP)** | Dashboard de Nodos (Hub). Modo Invitado (Solo lectura). Registro institucional (Docente). Registro simple (Estudiante). | Validación vía API EDIHub. CRUD de Cursos/Paralelos. Generación de Códigos de Invitación. Unirse a clase (Estudiante). | Carga Masiva (CSV). Reportes de progreso. Gestión de perfiles avanzados. Notificaciones Push/Email. |
+| **Architecture map** | Frontend Next.js + Supabase Auth. | Backend NestJS + API Integración. | Workers para carga masiva + Microservicios de Analítica. |
 
 ---
 
-## 3. Roadmap de Lanzamiento (Releases)
-
-### Release 1: "Vitrina & Acceso Centralizado" (MVP)
-* **Objetivo:** Implementar el Hub público y el registro diferenciado por roles.
-* **Alcance:** 
-    * Dashboard con visualización de los 4 nodos principales (Blink, EdiHub, Sice, EF/Internos).
-    * Lógica de "Modo Invitado" (Bloqueo de interacción en nodos internos).
-    * Registro de Docente (Validación de Código Institucional).
-    * Registro de Estudiante (Simple).
-* **Arquitectura:** Frontend Next.js + Auth Supabase + DB Instituciones.
-
-### Release 2: "Puente Phygital & Operación"
-* **Objetivo:** Activar los módulos internos mediante validación de licencias y gestión de paralelos.
-* **Alcance:** 
-    * Integración con API EDIHub para validar Códigos de Libro.
-    * Módulo Docente: "Registrar Curso" (Creación de nivel + Paralelo "A" automático).
-    * Módulo Estudiante: "Unirse a Curso" (Input dual: Código Libro + Código Clase).
-    * Generación de Códigos de Invitación únicos por paralelo.
-* **Arquitectura:** Backend NestJS + API Client EDIHub.
-
-### Release 3: "Ecosistema & Gestión Avanzada"
-* **Objetivo:** Permitir la administración granular de estudiantes y escalabilidad masiva.
-* **Alcance:** 
-    * Panel de administración de estudiantes por paralelo para el docente.
-    * Creación de paralelos ilimitados por cada código de libro registrado (por nivel).
-    * Notificaciones de expiración de licencias.
-    * Reportes de uso y analítica.
-* **Arquitectura:** Workers (Colas para carga masiva) + Dashboards de Analítica.
+**Última actualización:** 28 de octubre de 2025  
+**Responsable:** Estefano Proaño
