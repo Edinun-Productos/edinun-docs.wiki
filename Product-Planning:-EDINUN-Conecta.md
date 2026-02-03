@@ -4,21 +4,21 @@
 
 | Área | Subcategoría | Justificación Técnica & Negocio |
 | :--- | :--- | :--- |
-| **Diferenciador** | *Phygital Hub* | Centralizar todas las actividades impartidas por el docente en un solo lugar, integrando recursos físicos y digitales para enriquecer la experiencia de aprendizaje. |
-| **Habilitador** | *Operational Efficiency* | Permitir que los Docentes puedan gestionar múltiples cursos paralelos y monitorear todas las actividades que realizan desde un único panel de control. |
-| **Entrada** | *Security & Compliance* | Arquitectura creada para garantizar protección de datos y acceso exclusivo a usuarios con material original validado. |
+| **Diferenciador** | *Phygital Hub (Vitrina)* | Centralizar servicios externos e internos en una interfaz unificada. El usuario puede ver todo el ecosistema (Modo Invitado), pero requiere validación física (Libro) para interactuar con lo digital. |
+| **Habilitador** | *Operational Efficiency* | Estructura de **Curso (Nivel) > Paralelo**. El docente valida un libro por nivel y gestiona múltiples grupos, optimizando la administración académica. |
+| **Entrada** | *Security & Compliance* | Registro diferenciado: Docentes validados por **Código Institucional** y Estudiantes vinculados mediante **Códigos de Invitación + Código de Libro**. |
 
 ---
 
 ### 1.2. Declaración de la Visión (Product Vision Board)
 
-* **PARA:** Docentes que se les dificulta la gestión de sus estudiantes y recursos dispersos.
-* **QUE:** Necesitan optimizar la gestión de cursos y centralizar el acceso a plataformas.
+* **PARA:** Instituciones y Docentes que buscan centralizar recursos dispersos y validar el uso de material original.
+* **QUE:** Necesitan un Hub de acceso que actúe como vitrina de servicios y plataforma de gestión operativa.
 * **EL:** Producto **EDINUN Conecta**.
-* **ES UNA:** Plataforma centralizada de gestión educativa y validación de recursos.
-* **QUE BENEFICIO:** Unifica la administración de aulas y valida el acceso a contenidos en tiempo real.
-* **A DIFERENCIA DE:** Herramientas dispersas (Excel + WhatsApp + Links sueltos) que fragmentan la enseñanza.
-* **NUESTRO PRODUCTO:** Ofrece un ecosistema unificado, gestión multicurso y seguridad.
+* **ES UNA:** Plataforma de gestión educativa "Phygital" con validación de recursos en tiempo real.
+* **QUE BENEFICIO:** Unifica nodos externos (Blink, Sice) con módulos internos (EF, Socioemocional), garantizando que el acceso digital dependa de la autenticidad del material físico.
+* **A DIFERENCIA DE:** Plataformas cerradas o herramientas dispersas que no vinculan la compra física con el aula digital.
+* **NUESTRO PRODUCTO:** Ofrece acceso público a la vitrina de servicios y una gestión granular de paralelos basada en licencias.
 
 ---
 
@@ -26,28 +26,40 @@
 
 | ID | Título | Historia de Usuario Macro | Prioridad |
 | :--- | :--- | :--- | :--- |
-| **EP01** | **Gestión Zero Trust** | Login seguro y gestión de identidad institucional. | **Alta** |
-| **EP02** | **Hub de Servicios** | Visualización y redirección a plataformas externas (Blink, EdiHub, Sice). | **Alta** |
-| **EP03** | **Gestión Multicurso** | Docente crea y administra múltiples paralelos (Aulas). | **Alta** |
-| **EP04** | **Actividades & Recursos** | Docente asigna actividades adicionales disponibles en la plataforma. | **Crítica** |
-| **EP05** | **Onboarding Masivo** | Carga de estudiantes por lotes (CSV) y matriculación automática. | **Media** |
-| **EP06** | **Analítica & Escala** | Soporte para alta concurrencia y reportes de uso. | **Baja** |
+| **EP01** | **Identidad Institucional** | Registro de Docentes vía Código Institucional y Estudiantes vía Email. | **Alta** |
+| **EP02** | **Hub "Vitrina"** | Acceso público/invitado para visualizar todos los nodos (Externos e Internos). | **Alta** |
+| **EP03** | **Gestión de Paralelos** | Docente crea paralelos (A, B, C) vinculados a un solo Nivel/Libro. | **Alta** |
+| **EP04** | **Validación Phygital** | Integración con API externa de EDIHub para activar módulos internos. | **Crítica** |
+| **EP05** | **Matriculación por Invitación** | Estudiantes se unen a paralelos mediante Código de Libro + Código de Clase. | **Media** |
+| **EP06** | **Seguridad Zero Trust** | Bloqueo de interacción en nodos internos para usuarios no validados. | **Baja** |
 
 ---
 
 ## 3. Roadmap de Lanzamiento (Releases)
 
-### Release 1: "Gestión Centralizada" (MVP)
-* **Objetivo:** Que el docente pueda entrar a la plataforma centralizada y ver los nodos de Blink, EdiHub y Sice para que lo redireccione.
-* **Alcance:** Dashboard Principal (Hub), Integración de Nodos (Links seguros), Interfaz de Usuario Base.
-* **Arquitectura:** Frontend Next.js + Auth Supabase.
+### Release 1: "Vitrina & Acceso Centralizado" (MVP)
+* **Objetivo:** Implementar el Hub público y el registro diferenciado por roles.
+* **Alcance:** 
+    * Dashboard con visualización de los 4 nodos principales (Blink, EdiHub, Sice, EF/Internos).
+    * Lógica de "Modo Invitado" (Bloqueo de interacción en nodos internos).
+    * Registro de Docente (Validación de Código Institucional).
+    * Registro de Estudiante (Simple).
+* **Arquitectura:** Frontend Next.js + Auth Supabase + DB Instituciones.
 
-### Release 2: "Automatización Operativa"
-* **Objetivo:** Que pueda gestionar sus cursos y compartir para que se una el estudiante.
-* **Alcance:** CRUD de Cursos, Generación de Códigos de Invitación/QR, Matriculación de Estudiantes (Join Class).
-* **Arquitectura:** Backend NestJS (Módulo Cursos) + Base de Datos Relacional.
+### Release 2: "Puente Phygital & Operación"
+* **Objetivo:** Activar los módulos internos mediante validación de licencias y gestión de paralelos.
+* **Alcance:** 
+    * Integración con API EDIHub para validar Códigos de Libro.
+    * Módulo Docente: "Registrar Curso" (Creación de nivel + Paralelo "A" automático).
+    * Módulo Estudiante: "Unirse a Curso" (Input dual: Código Libro + Código Clase).
+    * Generación de Códigos de Invitación únicos por paralelo.
+* **Arquitectura:** Backend NestJS + API Client EDIHub.
 
-### Release 3: "Ecosistema & Escala"
-* **Objetivo:** Facilitar la vida al docente con muchos alumnos e Integración total y soporte a alta concurrencia.
-* **Alcance:** Carga Masiva (CSV), Validaciones de Licencias Masivas, Auto-scaling Rules, Notificaciones.
-* **Arquitectura:** Elastic Cloud (AWS App Runner Scaling) + Workers (Colas).
+### Release 3: "Ecosistema & Gestión Avanzada"
+* **Objetivo:** Permitir la administración granular de estudiantes y escalabilidad masiva.
+* **Alcance:** 
+    * Panel de administración de estudiantes por paralelo para el docente.
+    * Creación de paralelos ilimitados por cada código de libro registrado (por nivel).
+    * Notificaciones de expiración de licencias.
+    * Reportes de uso y analítica.
+* **Arquitectura:** Workers (Colas para carga masiva) + Dashboards de Analítica.
