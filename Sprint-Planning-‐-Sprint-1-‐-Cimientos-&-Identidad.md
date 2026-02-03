@@ -46,7 +46,7 @@ Se han seleccionado las historias **HU01** y **HU02** para cumplir con el objeti
 
 | No. | Tarea | Effort-Hours |
 | :--- | :--- | :--- |
-| 1 | Inicialización del repositorio Monorepo con Turborepo (Apps: `web`, `api`). | 2.0H |
+| 1 | Inicialización del proyecto NestJS y NextJS | 2.0H |
 | 2 | Configuración de proyecto en Supabase y variables de entorno (`.env`). | 1.0H |
 | 3 | Configuración de `ConfigModule` en NestJS (Validación Joi/Zod). | 1.5H |
 | 4 | Configuración de TypeORM/Prisma y conexión segura SSL. | 2.5H |
