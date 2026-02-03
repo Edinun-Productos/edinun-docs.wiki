@@ -1,10 +1,12 @@
 ## Arquitectura
 
-<img width="850" alt="Arquitectura del sistema" src="https://github.com/user-attachments/assets/ad79c24e-6bee-415c-8605-de4a566f94e2" />
+### Flujo de Actividad
+
+<img width="850" alt="Arquitectura BPMN drawio" src="https://github.com/user-attachments/assets/304edcf2-310e-4d43-9995-a6d41916116a" />
 
 ### Diseño de Base de Datos (ERD)
 
-<img width="700" alt="Diagrama Entidad Relación" src="https://github.com/user-attachments/assets/f2cf3650-f47d-4a78-bc37-c96c6babab31" />
+<img width="850" alt="Arquitectura BD drawio" src="https://github.com/user-attachments/assets/cd60f239-4629-43d1-93fb-7510c8208d34" />
 
 ---
 
