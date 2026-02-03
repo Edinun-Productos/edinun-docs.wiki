@@ -25,28 +25,21 @@ Operamos bajo una estrategia de **Multi-repo** para garantizar el desacoplamient
 
 ## 3. Estrategia de Ramas (Gitflow Simplificado)
 
-Utilizamos un modelo estricto de 3 niveles para proteger la integridad del código.
+Utilizamos un modelo estricto de 3 niveles.
+
+### `develop` (Rama Default / Integración)
+* **Estado:** Default Branch. Punto de entrada principal.
+* **Propósito:** Contiene el trabajo integrado del Sprint actual.
+* **Comportamiento:** Al fusionar aquí, los Issues vinculados (`closes #ID`) se cierran automáticamente.
+* **Regla:** Es el punto de partida obligatorio para crear cualquier rama `feature`.
 
 ### `main` (Producción)
-* **Estado:** Inmutable. Código sagrado.
-* **Protección:** Requiere Pull Request (PR), Checks Pasados, Linear History.
-* **Despliegue:** Automático a Producción (AWS/Vercel).
-* **Regla:** Nadie hace commit directo aquí.
-
-### `develop` (Staging/Integración)
-* **Estado:** Beta Estable.
-* **Propósito:** Es la rama donde se integran las tareas del Sprint actual.
-* **Protección:** Requiere PR.
-* **Regla:** Es el punto de partida para cualquier nueva tarea.
+* **Estado:** Inmutable. Espejo de lo que está en vivo.
+* **Protección:** Máxima. Solo recibe cambios mediante Pull Request desde `develop` al final de un ciclo de release o hotfix crítico.
 
 ### `feature/HUxx-nombre-corto` (Trabajo)
-* **Estado:** Volátil.
-* **Propósito:** Desarrollo de una tarea específica o Historia de Usuario.
-* **Vida útil:** Nace al iniciar la tarea, muere al fusionarse (merge) con `develop`.
-* **Nomenclatura:**
-    * `feature/HU01-setup-nest`
-    * `fix/HU02-login-error`
-    * `chore/update-dependencies`
+* **Estado:** Volátil y Temporal.
+* **Ciclo de Vida:** Se crea desde `develop` -> Se trabaja -> Se fusiona (Squash) -> **SE ELIMINA INMEDIATAMENTE**.
 
 ---
 
