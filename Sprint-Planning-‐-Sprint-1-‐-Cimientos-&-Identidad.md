@@ -5,93 +5,89 @@
 
 ## 1. Sprint Goal
 
-> **"Infraestructura & Reconocimiento"**: Desplegar la arquitectura base en la nube (Vercel/AWS) y habilitar el mecanismo de autenticación funcional (Login tradicional + Demo), asegurando que el sistema reconozca a los usuarios (Docentes) mediante credenciales seguras y tokens de sesión.
+> **"Infraestructura & Identidad Diferenciada"**: Desplegar la arquitectura base en la nube (Vercel/AWS) y habilitar el sistema de **Registro Diferenciado**, permitiendo que el sistema reconozca a Docentes (vía código institucional) y Estudiantes, sentando las bases de datos para el modelo de "Vitrina".
 
 ## 2. Detalles del Sprint
 
 * **Fecha Inicio:** Martes, 03 de febrero 2026
-* **Fecha Fin:** Lunes, 16 de febrero 2026
-* **Duración:** 10 días hábiles (2 semanas)
+* **Fecha Fin:** Martes, 10 de febrero 2026
+* **Duración:** 6 días hábiles (1.2 semanas)
 
 ## 3. Capacidad del Equipo (Single Dev)
 
 | Rol | Disponibilidad | Horas Efectivas/Día | Total Horas Sprint |
 | :--- | :--- | :--- | :--- |
-| **Fullstack Dev** | 10 Días | ~5.6 Horas | **56 Horas** |
+| **Fullstack Dev** | 6 Días | 8.0 Horas | **48 Horas** |
 
 ---
 
 ## 4. Sprint Backlog (Selección)
 
-Se han seleccionado las historias **HU01** y **HU02** para cumplir con el objetivo de "Cimientos".
+Se han seleccionado las historias **HU01** y **HU02** para cumplir con el objetivo de "Identidad Institucional".
 
-### Nro. HU01 Título: Infraestructura Base (Backend)
+### Nro. HU01 Título: Infraestructura & Estructura Institucional
 
 | Sección | Descripción |
 | :--- | :--- |
 | **Estimación** | 13 SP |
 | **Prioridad** | Must Have |
-| **Historia de Usuario** | Como administrador del sistema, quiero que la plataforma cuente con una base de datos operativa y un backend desplegado, para soportar las transacciones de los usuarios y asegurar la disponibilidad del servicio. |
+| **Historia de Usuario** | Como administrador del sistema, quiero que la plataforma cuente con una base de datos operativa y las tablas de instituciones configuradas, para soportar el registro de docentes mediante códigos oficiales de EDINUN. |
 
 #### Criterios de aceptación HU-01
 
 | Escenario | Descripción |
 | :--- | :--- |
-| **Conexión a Base de Datos** | **Dado** que el backend inicia su ejecución <br> **cuando** intenta conectar con Supabase mediante las variables de entorno configuradas <br> **entonces** la conexión se establece exitosamente y no se registran errores en el log. |
+| **Conexión a Base de Datos** | **Dado** que el backend inicia su ejecución <br> **cuando** intenta conectar con Supabase mediante las variables de entorno configuradas <br> **entonces** la conexión se establece exitosamente y permite consultas a la tabla `institutions`. |
 | **Health Check del API** | **Dado** que el backend está desplegado <br> **cuando** se realiza una petición GET al endpoint `/api/health` <br> **entonces** el sistema responde con un estado 200 OK y el mensaje "Service Available". |
-| **Migración Inicial** | **Dado** que se ejecuta el script de inicialización <br> **cuando** el ORM interactúa con la base de datos vacía <br> **entonces** se crean las tablas `Usuario` y `Rol` con sus llaves foráneas. |
-| **Pipeline CI/CD** | **Dado** que se hace un push a la rama `main` <br> **cuando** GitHub Actions detecta el cambio <br> **entonces** se ejecuta el build y el despliegue automático a Vercel (Front) y AWS/Render (Back). |
+| **Migración Institucional** | **Dado** que se ejecuta el script de inicialización <br> **cuando** el ORM interactúa con la BD <br> **entonces** se crean las tablas `profiles` e `institutions` con el campo `registry_code` único. |
+| **Pipeline CI/CD** | **Dado** que se hace un push a la rama `main` <br> **cuando** GitHub Actions detecta el cambio <br> **entonces** se ejecuta el build y el despliegue automático de la arquitectura base. |
 
 #### Tareas HU01
 
 | No. | Tarea | Effort-Hours |
 | :--- | :--- | :--- |
-| 1 | Inicialización del proyecto NestJS y NextJS | 2.0H |
-| 2 | Configuración de proyecto en Supabase y variables de entorno (`.env`). | 1.0H |
-| 3 | Configuración de `ConfigModule` en NestJS (Validación Joi/Zod). | 1.5H |
-| 4 | Configuración de TypeORM/Prisma y conexión segura SSL. | 2.5H |
-| 5 | Creación del `HealthController` y endpoint `/api/health`. | 1.0H |
-| 6 | Configuración de Swagger (OpenAPI) para documentación. | 1.5H |
-| 7 | Configuración de Pipeline CI/CD en GitHub Actions. | 4.0H |
-| 8 | Configuración de Linter (ESLint) y Formatter (Prettier). | 2.0H |
-| 9 | Script SQL inicial DDL para tablas `users`, `roles`. | 2.5H |
+| 1 | Inicialización del proyecto NestJS (Backend) y NextJS (Frontend). | 2.0H |
+| 2 | Configuración de proyecto en Supabase y esquema de seguridad. | 1.0H |
+| 3 | Configuración de variables de entorno y validación con Zod. | 1.5H |
+| 4 | Configuración de Prisma/TypeORM y modelos `profiles` e `institutions`. | 2.5H |
+| 5 | Creación del `HealthController` y documentación inicial Swagger. | 1.5H |
+| 6 | Configuración de Pipeline CI/CD en GitHub Actions hacia Vercel/AWS. | 4.0H |
+| 7 | Script SQL inicial DDL y Carga de Códigos Institucionales (Seed). | 3.5H |
+| 8 | Configuración de Linter y Prettier para el Monorepo. | 2.0H |
 | **Total** | | **18.0H** |
 
 ---
 
-### Nro. HU02 Título: Login funcional
+### Nro. HU02 Título: Registro Diferenciado & Login
 
 | Sección | Descripción |
 | :--- | :--- |
 | **Estimación** | 13 SP |
 | **Prioridad** | Must Have |
-| **Historia de Usuario** | Como usuario registrado (Docente), quiero iniciar sesión utilizando mis credenciales institucionales, para ser reconocido por el sistema y acceder a funcionalidades privadas. |
+| **Historia de Usuario** | Como nuevo usuario, quiero registrarme como Docente (usando mi código institucional) o Estudiante, para ser reconocido por el sistema con el rol correcto en el Dashboard. |
 
 #### Criterios de aceptación HU-02
 
 | Escenario | Descripción |
 | :--- | :--- |
-| **Inicio de Sesión Exitoso** | **Dado** que el usuario está en la interfaz "Iniciar Sesión" <br> **cuando** ingresa correo "docente@edinun.edu.ec" y contraseña válida <br> **entonces** el sistema genera un token JWT y redirige al Home. |
-| **Validación de Campos Vacíos** | **Dado** que el usuario está en el formulario <br> **cuando** intenta enviar sin correo o contraseña <br> **entonces** el sistema bloquea el envío y muestra "Campos obligatorios". |
-| **Credenciales Inválidas** | **Dado** que el usuario ingresa datos erróneos <br> **cuando** hace clic en "Entrar" <br> **entonces** el sistema muestra el error "Credenciales incorrectas" sin revelar qué campo falló. |
-| **Botón Demo Tutor** | **Dado** que es un entorno de pruebas <br> **cuando** se hace clic en "Acceso Demo Docente" <br> **entonces** el sistema autocompleta credenciales y loguea automáticamente al usuario seed. |
-| **Seguridad de Token** | **Dado** que el login es exitoso <br> **cuando** el servidor responde <br> **entonces** el token se almacena de forma segura (Cookie HttpOnly o memoria) y no en localStorage. |
+| **Validación de Docente** | **Dado** que el usuario selecciona rol "Docente" <br> **cuando** ingresa un `registry_code` inexistente <br> **entonces** el sistema bloquea el registro y muestra "Código institucional inválido". |
+| **Registro de Estudiante** | **Dado** que el usuario selecciona rol "Estudiante" <br> **cuando** completa email y contraseña <br> **entonces** el sistema permite el registro directo y asigna el rol `student`. |
+| **Inicio de Sesión** | **Dado** que el usuario está registrado <br> **cuando** ingresa sus credenciales válidas <br> **entonces** el sistema genera un token JWT y lo reconoce según su rol. |
+| **Seguridad de Password** | **Dado** que un usuario crea su cuenta <br> **cuando** el sistema guarda la información <br> **entonces** la contraseña debe estar encriptada mediante Hashing (Bcrypt). |
+| **Acceso Demo** | **Dado** que es un entorno de pruebas <br> **cuando** se usa el botón "Acceso Docente Demo" <br> **entonces** el sistema loguea automáticamente a un perfil vinculado a una institución real. |
 
 #### Tareas HU02
 
 | No. | Tarea | Effort-Hours |
 | :--- | :--- | :--- |
-| 1 | Maquetación de `LoginPage.tsx` (UI limpia, sin Google Auth aún). | 2.0H |
-| 2 | Componente `LoginForm` con validaciones de cliente (Zod). | 2.5H |
-| 3 | Server Action `loginAction` para comunicación segura con API. | 2.0H |
-| 4 | Servicio Backend `AuthService` (Validación de Password + Generación JWT). | 3.0H |
-| 5 | Endpoint `POST /api/auth/login` en Controller. | 1.0H |
-| 6 | DTOs `LoginInput` y `LoginOutput` con validaciones. | 0.5H |
-| 7 | Implementación de Hashing de contraseñas (`bcrypt`). | 1.0H |
-| 8 | Creación de SEED de datos (Usuario "Docente" de prueba). | 1.5H |
-| 9 | Implementación de `JwtGuard` (Middleware de seguridad). | 2.0H |
-| 10 | Integración Front-Back y manejo de errores UI. | 1.5H |
-| 11 | Lógica de persistencia de sesión segura. | 1.5H |
+| 1 | Maquetación de `RegisterPage.tsx` con Toggle de roles (Docente/Estudiante). | 3.0H |
+| 2 | Componente de formulario con validación de Código Institucional. | 2.5H |
+| 3 | Servicio Backend `AuthService` (Lógica de validación de códigos + Roles). | 3.5H |
+| 4 | Endpoint `POST /api/auth/register` y `POST /api/auth/login`. | 2.0H |
+| 5 | Implementación de Hashing de contraseñas y manejo de JWT. | 2.0H |
+| 6 | Lógica de persistencia de sesión en Cookies (HttpOnly). | 1.5H |
+| 7 | Integración de `AuthGuard` para protección de rutas del Dashboard. | 2.0H |
+| 8 | Pruebas de flujo de registro (Docente vs Estudiante) y manejo de errores. | 2.0H |
 | **Total** | | **18.5H** |
 
 ---
@@ -100,13 +96,13 @@ Se han seleccionado las historias **HU01** y **HU02** para cumplir con el objeti
 
 | Historia de Usuario | Título | Story Points | Horas Estimadas |
 | :--- | :--- | :--- | :--- |
-| HU01 | Infraestructura Base | 13 SP | 18.0 H |
-| HU02 | Login funcional | 13 SP | 18.5 H |
+| HU01 | Infraestructura & Estructura Institucional | 13 SP | 18.0 H |
+| HU02 | Registro Diferenciado & Login | 13 SP | 18.5 H |
 | **Total Sprint** | | **26 SP** | **36.5 H** |
 
 > **Análisis de Viabilidad:**
-> * **Capacidad Disponible:** 56 Horas.
+> * **Capacidad Disponible:** 48 Horas (6 días laborables).
 > * **Trabajo Estimado:** 36.5 Horas.
-> * **Holgura:** ~19.5 Horas (35%).
+> * **Holgura:** ~11.5 Horas (24%).
 >
-> El equipo se compromete a entregar estos 26 Puntos de Historia, dejando un margen saludable para resolver imprevistos de configuración de AWS/Vercel típicos de la primera semana de proyecto.
+> El equipo se compromete a entregar estos 26 Puntos de Historia. El margen de 11.5 horas es ideal para resolver cualquier inconveniente técnico con el despliegue inicial y asegurar que la validación de códigos institucionales funcione correctamente desde el primer día.
