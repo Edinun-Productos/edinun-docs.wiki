@@ -48,21 +48,28 @@ Utilizamos un modelo estricto de 3 niveles.
 Cada tarea técnica (Issue) sigue este ciclo de vida inquebrantable:
 
 1.  **Selección:** Mover el Issue a "In Progress" en el Board.
-2.  **Rama:** Crear la rama desde `develop`:
+2.  **Rama:** Crear la rama desde `develop` (que es la default):
     ```bash
     git checkout develop
     git pull origin develop
     git checkout -b feature/HU01-nombre-tarea
     ```
 3.  **Código:** Desarrollar la solución.
-4.  **Commit:** Usar **Conventional Commits** (Ver Sección 5).
+4.  **Commit:** Usar **Conventional Commits** (`feat: ...`).
 5.  **Push:** Subir la rama al remoto.
 6.  **Pull Request (PR):**
     * Crear PR de `feature/...` hacia `develop`.
-    * Revisar que pasen los tests/lints.
-    * Auto-aprobar y hacer **Squash and Merge**.
-7.  **Cierre:** El Issue se cierra automáticamente si se usó la palabra clave `closes #ID`.
-
+    * Usar palabras clave mágicas: `closes #NumeroDeIssue` en la descripción.
+    * Revisar que pasen los checks.
+    * Realizar **Squash and Merge**.
+7.  **Limpieza (Importante):**
+    * Una vez fusionado, **eliminar la rama remota** (botón "Delete branch" en GitHub).
+    * En local, volver a develop y borrar la rama vieja:
+      ```bash
+      git checkout develop
+      git pull
+      git branch -d feature/HU01-nombre-tarea
+      ```
 ---
 
 ## 5. Estándares de Commit (Conventional Commits)
