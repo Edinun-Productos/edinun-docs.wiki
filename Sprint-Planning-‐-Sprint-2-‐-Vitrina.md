@@ -1,7 +1,3 @@
-Aquí tienes el **Sprint Planning** detallado para el **Sprint 2**, siguiendo el formato y la continuidad de tu planificación del Sprint 1.
-
----
-
 **Fecha:** 11/02/2026
 **Sprint:** 2 de 3 (Release 2/3)
 
