@@ -9,7 +9,7 @@
 
 ## 2. Detalles del Sprint
 
-*   **Fecha Inicio:** Jueves, 19 de febrero 2026
+*   **Fecha Inicio:** Miércoles, 18 de febrero 2026
 *   **Fecha Fin:** Viernes, 27 de febrero 2026
 *   **Duración:** 7 días hábiles (Es tu sprint más largo, úsalo bien).
 
