@@ -25,7 +25,7 @@ Habilitar la **"Gestión Interna de Cursos"**. Implementar las vistas internas d
 | **Must have** | HU13 | **Gestión de Estudiantes** (CRUD + Cuenta Cross-Módulo) | 13 | 26h |
 | **Must have** | HU14 | Compartir Código de Invitación (QR + Link) | 5 | 10h |
 | **Must have** | HU15 | **Actividades Educativas** MVP (Opción Múltiple + Relacionar) | 13 | 26h |
-| **Must have** | HU16 | **Tests Físicos EF** (Rúbricas + Cronómetro + Scoring) | 13 | 26h |
+| **Must have** | HU16 | **Tests Físicos EF** (Carrusel Ejercicios + Cronómetro + Scoring) | 13 | 26h |
 | **Must have** | HU17 | Podio / Rankings con Curva de Campana | 8 | 16h |
 | **Should have** | HU18 | Carga Masiva de Estudiantes (Excel) + Plantilla | 5 | 10h |
 | **Should have** | HU19 | Navegación Curso → Paralelo + Tab LIBRO (Redirect EdiHub) | 3 | 6h |
@@ -46,13 +46,13 @@ Habilitar la **"Gestión Interna de Cursos"**. Implementar las vistas internas d
 ### **Sprint 5: Actividades & Tests (40 Horas)**
 *   **Objetivo:** Un docente puede ver actividades educativas categorizadas y ejecutar la primera parte de los tests físicos.
 *   **HU15:** Modelos `Activity` y `ActivityQuestion`. Tipos: opción múltiple y emparejar. Categorías: Conocimiento, Vida Saludable, Prácticas Deportivas. Seed de actividades EDINUN por nivel. Frontend: grid por categoría, resolver actividad, crear nueva (docente). Filtrado por nivel educativo. (26h)
-*   **HU16 (parte 1):** Modelos `EfTest`, `TestExercise`, `TestScore`. Endpoints CRUD. Frontend: listado de tests con botón "asignar", vista detalle/rúbrica con cards de ejercicios y puntajes máximos. (12h)
+*   **HU16 (parte 1):** Modelos `EfTest`, `TestExercise`, `TestScore`. Endpoints CRUD. Frontend: carrusel de ejercicios con cards (ilustración, nombre, instrucciones desplegables, último resultado, objetivo, botón "comenzar"). (12h)
 *   **BUFFER Sprint 5:** 2 Horas.
-*   **Entregable:** Tab ACTIVIDADES funcional. Tab TESTS: listado + rúbrica.
+*   **Entregable:** Tab ACTIVIDADES funcional. Tab TESTS: carrusel de ejercicios.
 
 ### **Sprint 6: Cronómetro, Podio & Pulido (40 Horas)**
 *   **Objetivo:** Completar la ejecución de tests con cronómetro, implementar el Podio con ranking y pulir la experiencia.
-*   **HU16 (parte 2):** Vista ejecución en vivo: lista de alumnos seleccionable + cronómetro de alta precisión. Flujo: seleccionar alumno → start → stop → guardar score. (14h)
+*   **HU16 (parte 2):** Vista ejecución al presionar "comenzar": lista de alumnos seleccionable + cronómetro de alta precisión. Flujo: seleccionar alumno → start → stop → guardar score → actualizar último resultado. (14h)
 *   **HU17:** Endpoint agregación de scores. Frontend: gráfico curva de campana (Recharts), lista ranking con puntajes editables. (16h)
 *   **QA & Fixes:** Pruebas de flujo completo (Navegación → Estudiantes → Actividades → Tests → Podio). (6h)
 *   **Producción:** Build optimization, deploy Vercel + AWS. (4h)
