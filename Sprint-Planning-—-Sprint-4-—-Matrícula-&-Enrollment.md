@@ -10,14 +10,14 @@
 ## 2. Detalles del Sprint
 
 * **Fecha Inicio:** Jueves, 19 de febrero 2026
-* **Fecha Fin:** Viernes, 27 de febrero 2026
-* **Duración:** 7 días hábiles (1.4 semanas)
+* **Fecha Fin:** Miércoles, 25 de febrero 2026
+* **Duración:** 7 días (incluye Sáb. y Dom.)
 
 ## 3. Capacidad del Equipo (Single Dev)
 
 | Rol | Disponibilidad | Horas Efectivas/Día | Total Horas Sprint |
 | :--- | :--- | :--- | :--- |
-| **Fullstack Dev** | 7 Días | 8.0 Horas | **56 Horas** |
+| **Fullstack Dev** | 7 Días (Jue–Mié, incl. fin de semana) | 8.0 Horas | **56 Horas** |
 
 ---
 
@@ -170,8 +170,9 @@ Se han seleccionado las historias **HU19**, **HU13**, **HU14** y **HU18** para c
 | **Total Sprint** | | **26 SP** | **52.0 H** |
 
 > **Análisis de Viabilidad:**
-> * **Capacidad Disponible:** 56 Horas (7 días laborables).
+> * **Capacidad Disponible:** 56 Horas (7 días corridos, incluyendo Sáb. y Dom.).
 > * **Trabajo Estimado:** 52.0 Horas.
 > * **Holgura:** ~4 Horas (7%).
+> * **⚠️ Excepción:** Este sprint incluye trabajo de fin de semana para cumplir con la entrega el Miércoles 25/02.
 >
 > El equipo se compromete a entregar estos 26 Puntos de Historia. El margen de 4 horas es ajustado pero viable considerando que el sistema base ya está construido (Release 1) y las rutas, componentes y servicios aprovechan la arquitectura existente. La HU19 es la pieza de andamiaje que desbloquea las demás. Si surgiera un imprevisto, la HU18 (carga masiva) podría deslizarse parcialmente al Sprint 5 sin impactar el objetivo principal de matrícula.
