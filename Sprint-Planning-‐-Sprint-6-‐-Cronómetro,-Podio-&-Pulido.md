@@ -9,15 +9,15 @@
 
 ## 2. Detalles del Sprint
 
-* **Fecha Inicio:** Lunes, 9 de marzo 2026
-* **Fecha Fin:** Viernes, 13 de marzo 2026
-* **Duración:** 5 días laborables
+* **Fecha Inicio:** Miércoles, 25 de febrero 2026
+* **Fecha Fin:** Miércoles, 4 de marzo 2026
+* **Duración:** 6 días laborables
 
 ## 3. Capacidad del Equipo (Single Dev)
 
 | Rol | Disponibilidad | Horas Efectivas/Día | Total Horas Sprint |
 | :--- | :--- | :--- | :--- |
-| **Fullstack Dev** | 5 Días (Lun–Vie) | 8.0 Horas | **40 Horas** |
+| **Fullstack Dev** | 6 Días (Mié–Mié) | 8.0 Horas | **48 Horas** |
 
 ---
 
@@ -122,8 +122,8 @@ El Sprint 5 entregó exitosamente HU15 (Actividades Educativas) incluyendo un ti
 | **Total Sprint** | | **15 SP** | **36.0 H** |
 
 > **Análisis de Viabilidad:**
-> * **Capacidad Disponible:** 40 Horas (5 días laborables).
+> * **Capacidad Disponible:** 48 Horas (6 días laborables).
 > * **Trabajo Estimado:** 36.0 Horas.
-> * **Holgura:** ~4.0 Horas (10%).
+> * **Holgura:** ~12.0 Horas (25%).
 >
-> El equipo se compromete a entregar estos 15 Puntos de Historia y cerrar el Release 2. El margen de 4 horas (10%) es saludable y actúa como buffer para imprevistos. La HU16 parte 2 se beneficia significativamente del trabajo adelantado en Sprint 5: la vista `TestApplyView` con cronómetro y lista de alumnos ya está funcional, lo que reduce las tareas restantes a conectar la persistencia (endpoints + integración frontend). La HU17 (Podio) es feature nuevo pero sigue patterns ya establecidos (endpoint de agregación + componente frontend con librería de gráficos). Si surgiera un imprevisto, la edición manual de scores (HU17 tarea 7, 1.5h) y el historial de intentos (HU16 tarea 6, 1.5h) podrían simplificarse sin afectar el Sprint Goal.
+> El equipo se compromete a entregar estos 15 Puntos de Historia y cerrar el Release 2. El margen de 12 horas (25%) es holgado y permite absorber imprevistos, refinamientos de UI, y tareas de QA adicionales. La HU16 parte 2 se beneficia significativamente del trabajo adelantado en Sprint 5: la vista `TestApplyView` con cronómetro y lista de alumnos ya está funcional, lo que reduce las tareas restantes a conectar la persistencia (endpoints + integración frontend). La HU17 (Podio) es feature nuevo pero sigue patterns ya establecidos (endpoint de agregación + componente frontend con librería de gráficos). Si surgiera un imprevisto, la edición manual de scores (HU17 tarea 7, 1.5h) y el historial de intentos (HU16 tarea 6, 1.5h) podrían simplificarse sin afectar el Sprint Goal.
