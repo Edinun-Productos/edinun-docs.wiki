@@ -1,24 +1,18 @@
-## Arquitectura
+# EDINUN Conecta
 
-### Flujo de Actividad
+**EDINUN Conecta** es la plataforma educativa de EDINUN (editorial ecuatoriana) que conecta el material impreso con una experiencia digital de aula: activación por código de libro, actividades y evaluaciones interactivas, seguimiento del progreso del estudiante y tableros para el docente.
 
-<img width="850" alt="Arquitectura BPMN drawio" src="https://github.com/user-attachments/assets/304edcf2-310e-4d43-9995-a6d41916116a" />
+Esta wiki es la **documentación pública** del proyecto: qué es el producto, cómo está organizado a alto nivel y cómo colaborar. El detalle técnico interno (arquitectura de infraestructura, esquema de datos, planificación por sprint) se mantiene en repositorios privados del equipo.
 
-### Diseño de Base de Datos (ERD)
+## Índice
 
-<img width="850" alt="Arquitectura BD drawio" src="https://github.com/user-attachments/assets/cd60f239-4629-43d1-93fb-7510c8208d34" />
+- **[Visión y Valor](Vision-y-Valor)** — qué resuelve EDINUN Conecta y para quién.
+- **[Glosario de Dominio](Glosario-de-Dominio)** — los términos del producto.
+- **[Roadmap](Roadmap)** — hacia dónde va, por temas.
+- **[Changelog](Changelog)** — qué se ha entregado.
+- **[Arquitectura (Conceptual)](Arquitectura-Conceptual)** — cómo encaja el sistema, a alto nivel.
+- **[Guía de Contribución](Guia-de-Contribucion)** — cómo trabajamos (ramas, commits, PRs).
+- **[Onboarding](Onboarding)** — primeros pasos para un colaborador nuevo.
+- **[FAQ](FAQ)** — preguntas frecuentes.
 
----
-
-## Diseño UX/UI
-
-<img width="850" alt="Persona 1" src="https://github.com/user-attachments/assets/99728fc0-6b88-472a-b29a-fac2c34bc3b6" />
-
-<br>
-
-<img width="850" alt="Persona 2" src="https://github.com/user-attachments/assets/eff8600f-2303-43f2-ab3d-f06fcfffffb1" />
-
-### Recursos Adicionales
-
-* **User Journey Maps:** [Ver en Miro](https://miro.com/app/board/uXjVGHekb_o=/?share_link_id=707703054077)
-* **Prototipo Interactivo:** [Ver en Figma](https://www.figma.com/proto/mcJpCRZSDcqDqdMuU0Apgn/DISE%C3%91O_EDINUN?node-id=4011-3312&p=f&t=KBNVSMN63YSnb1Mo-1&scaling=contain&content-scaling=fixed&page-id=1%3A2&starting-point-node-id=4011%3A3312)
+> ¿Eres parte del equipo y necesitas la documentación técnica interna? Pídela por los canales del equipo — no vive en esta wiki pública.
